@@ -24,6 +24,8 @@ Partial Class MainForm
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(MainForm))
         pnlHeader = New Panel()
+        Label2 = New Label()
+        lblSlogan = New Label()
         btnDelete = New Button()
         btnFix = New Button()
         btnAdd = New Button()
@@ -47,8 +49,7 @@ Partial Class MainForm
         lbl3 = New Label()
         lbl2 = New Label()
         lbl1 = New Label()
-        Label2 = New Label()
-        lblSlogan = New Label()
+        btnChitietmuon = New Button()
         pnlHeader.SuspendLayout()
         Panel2.SuspendLayout()
         CType(dgvBang, ComponentModel.ISupportInitialize).BeginInit()
@@ -65,6 +66,30 @@ Partial Class MainForm
         pnlHeader.Name = "pnlHeader"
         pnlHeader.Size = New Size(1373, 130)
         pnlHeader.TabIndex = 0
+        ' 
+        ' Label2
+        ' 
+        Label2.AutoSize = True
+        Label2.BackColor = Color.Transparent
+        Label2.Font = New Font("Blackadder ITC", 36F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label2.ForeColor = Color.LightCoral
+        Label2.Location = New Point(411, 9)
+        Label2.Name = "Label2"
+        Label2.Size = New Size(551, 63)
+        Label2.TabIndex = 2
+        Label2.Text = "He Thong Quan Li Thu Vien" & vbCrLf
+        ' 
+        ' lblSlogan
+        ' 
+        lblSlogan.AutoSize = True
+        lblSlogan.BackColor = Color.Transparent
+        lblSlogan.Font = New Font("Blackadder ITC", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblSlogan.ForeColor = Color.LightCoral
+        lblSlogan.Location = New Point(467, 83)
+        lblSlogan.Name = "lblSlogan"
+        lblSlogan.Size = New Size(433, 31)
+        lblSlogan.TabIndex = 3
+        lblSlogan.Text = "-Noi tam hon tim thay anh sang qua trang sach-" & vbCrLf
         ' 
         ' btnDelete
         ' 
@@ -127,6 +152,7 @@ Partial Class MainForm
         ' pnlSidebar
         ' 
         pnlSidebar.BackColor = Color.Transparent
+        pnlSidebar.Controls.Add(btnChitietmuon)
         pnlSidebar.Controls.Add(btnPhieuMuon)
         pnlSidebar.Controls.Add(btnDocGia)
         pnlSidebar.Controls.Add(btnSach)
@@ -141,7 +167,7 @@ Partial Class MainForm
         btnPhieuMuon.FlatAppearance.BorderSize = 0
         btnPhieuMuon.FlatStyle = FlatStyle.Flat
         btnPhieuMuon.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnPhieuMuon.Location = New Point(22, 431)
+        btnPhieuMuon.Location = New Point(22, 331)
         btnPhieuMuon.Name = "btnPhieuMuon"
         btnPhieuMuon.Size = New Size(159, 65)
         btnPhieuMuon.TabIndex = 7
@@ -154,7 +180,7 @@ Partial Class MainForm
         btnDocGia.FlatAppearance.BorderSize = 0
         btnDocGia.FlatStyle = FlatStyle.Flat
         btnDocGia.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnDocGia.Location = New Point(22, 248)
+        btnDocGia.Location = New Point(22, 177)
         btnDocGia.Name = "btnDocGia"
         btnDocGia.Size = New Size(159, 65)
         btnDocGia.TabIndex = 6
@@ -167,7 +193,7 @@ Partial Class MainForm
         btnSach.FlatAppearance.BorderSize = 0
         btnSach.FlatStyle = FlatStyle.Flat
         btnSach.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnSach.Location = New Point(22, 79)
+        btnSach.Location = New Point(22, 38)
         btnSach.Name = "btnSach"
         btnSach.Size = New Size(159, 65)
         btnSach.TabIndex = 5
@@ -313,29 +339,18 @@ Partial Class MainForm
         lbl1.TabIndex = 7
         lbl1.Text = "Mã Sách"
         ' 
-        ' Label2
+        ' btnChitietmuon
         ' 
-        Label2.AutoSize = True
-        Label2.BackColor = Color.Transparent
-        Label2.Font = New Font("Blackadder ITC", 36F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label2.ForeColor = Color.LightCoral
-        Label2.Location = New Point(411, 9)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(551, 63)
-        Label2.TabIndex = 2
-        Label2.Text = "He Thong Quan Li Thu Vien" & vbCrLf
-        ' 
-        ' lblSlogan
-        ' 
-        lblSlogan.AutoSize = True
-        lblSlogan.BackColor = Color.Transparent
-        lblSlogan.Font = New Font("Blackadder ITC", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        lblSlogan.ForeColor = Color.LightCoral
-        lblSlogan.Location = New Point(467, 83)
-        lblSlogan.Name = "lblSlogan"
-        lblSlogan.Size = New Size(433, 31)
-        lblSlogan.TabIndex = 3
-        lblSlogan.Text = "-Noi tam hon tim thay anh sang qua trang sach-" & vbCrLf
+        btnChitietmuon.BackColor = Color.LightCoral
+        btnChitietmuon.FlatAppearance.BorderSize = 0
+        btnChitietmuon.FlatStyle = FlatStyle.Flat
+        btnChitietmuon.Font = New Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnChitietmuon.Location = New Point(22, 479)
+        btnChitietmuon.Name = "btnChitietmuon"
+        btnChitietmuon.Size = New Size(159, 65)
+        btnChitietmuon.TabIndex = 8
+        btnChitietmuon.Text = "Chi Tiết Mượn"
+        btnChitietmuon.UseVisualStyleBackColor = False
         ' 
         ' MainForm
         ' 
@@ -393,4 +408,5 @@ Partial Class MainForm
     Friend WithEvents Label1 As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents lblSlogan As Label
+    Friend WithEvents btnChitietmuon As Button
 End Class

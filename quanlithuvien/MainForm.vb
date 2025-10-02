@@ -34,6 +34,10 @@ Public Class MainForm
         lbl6.Text = "Số Lượng"
         lbl5.Visible = True
         lbl6.Visible = True
+        For Each txt In {txt1, txt2, txt3, txt4, txt5, txt6}
+            txt.Clear()
+        Next
+        txt1.Focus()
     End Sub
     Private Sub btnDocGia_Click(sender As Object, e As EventArgs) Handles btnDocGia.Click
         LoadData("SELECT * FROM DocGia", dgvBang)
@@ -47,6 +51,10 @@ Public Class MainForm
         lbl5.Text = "SĐT"
         lbl5.Visible = True
         lbl6.Visible = False
+        For Each txt In {txt1, txt2, txt3, txt4, txt5}
+            txt.Clear()
+        Next
+        txt1.Focus()
     End Sub
     Private Sub btnPhieuMuon_Click(sender As Object, e As EventArgs) Handles btnPhieuMuon.Click
         LoadData("SELECT * FROM Phieumuon", dgvBang)
@@ -59,8 +67,28 @@ Public Class MainForm
         lbl4.Text = "Ngày Phải Trả"
         lbl5.Visible = False
         lbl6.Visible = False
+        For Each txt In {txt1, txt2, txt3, txt4}
+            txt.Clear()
+        Next
+        txt1.Focus()
     End Sub
-
+    Private Sub btnChitietmuon_Click(sender As Object, e As EventArgs) Handles btnChitietmuon.Click
+        LoadData("SELECT * FROM Chitietmuon", dgvBang)
+        currenttable = "Chitietmuon"
+        txt5.Visible = True
+        txt6.Visible = False
+        lbl1.Text = "Mã Phiếu Mượn"
+        lbl2.Text = "Mã Sách"
+        lbl3.Text = "Tên Sách"
+        lbl4.Text = "Số Lượng"
+        lbl5.Text = "Ngày Trả"
+        lbl5.Visible = True
+        lbl6.Visible = False
+        For Each txt In {txt1, txt2, txt3, txt4, txt5}
+            txt.Clear()
+        Next
+        txt1.Focus()
+    End Sub
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim cmd As New SqlCommand()
         cmd.Connection = conn
@@ -85,6 +113,13 @@ Public Class MainForm
             cmd.Parameters.AddWithValue("@MaDocGia", txt2.Text)
             cmd.Parameters.AddWithValue("@Ngaymuon", txt3.Text)
             cmd.Parameters.AddWithValue("@Ngayphaitra", txt4.Text)
+        ElseIf currenttable = "Chitietmuon" Then
+            cmd.CommandText = "Insert Into Chitietmuon(MaPhieuMuon, MaSach, TenSach, SoLuong, Ngaytra) Values (@MaPhieuMuon, @MaSach, @TenSach, @SoLuong, @Ngaytra)"
+            cmd.Parameters.AddWithValue("@MaPhieuMuon", txt1.Text)
+            cmd.Parameters.AddWithValue("@MaSach", txt2.Text)
+            cmd.Parameters.AddWithValue("@TenSach", txt3.Text)
+            cmd.Parameters.AddWithValue("@SoLuong", txt4.Text)
+            cmd.Parameters.AddWithValue("@Ngaytra", txt5.Text)
         End If
         Try
             conn.Open()
@@ -122,6 +157,13 @@ Public Class MainForm
             cmd.Parameters.AddWithValue("@MaDocGia", txt2.Text)
             cmd.Parameters.AddWithValue("@Ngaymuon", txt3.Text)
             cmd.Parameters.AddWithValue("@Ngayphaitra", txt4.Text)
+        ElseIf currenttable = "Chitietmuon" Then
+            cmd.CommandText = "Update Chitietmuon Set MaPhieuMuon=@MaPhieuMuon, MaSach=@MaSach, TenSach=@TenSach, SoLuong=@SoLuong, Ngaytra=@Ngaytra"
+            cmd.Parameters.AddWithValue("@MaPhieuMuon", txt1.Text)
+            cmd.Parameters.AddWithValue("@MaSach", txt2.Text)
+            cmd.Parameters.AddWithValue("@TenSach", txt3.Text)
+            cmd.Parameters.AddWithValue("@SoLuong", txt4.Text)
+            cmd.Parameters.AddWithValue("@Ngaytra", txt5.Text)
         End If
         Try
             conn.Open()
@@ -146,6 +188,9 @@ Public Class MainForm
             cmd.Parameters.AddWithValue("@MaDocGia", txt1.Text)
         ElseIf currenttable = "Phieumuon" Then
             cmd.CommandText = "Delete From Phieumuon Where MaPhieuMuon=@MaPhieuMuon"
+            cmd.Parameters.AddWithValue("@MaPhieuMuon", txt1.Text)
+        ElseIf currenttable = "Chitietmuon" Then
+            cmd.CommandText = "Delete From Chitietmuon Where MaPhieuMuon=@MaPhieuMuon"
             cmd.Parameters.AddWithValue("@MaPhieuMuon", txt1.Text)
         End If
         Try
@@ -258,5 +303,16 @@ Public Class MainForm
         p6.CloseFigure()
         btnDelete.Region = New Region(p6)
         btnDelete.BackColor = Color.FromArgb(200, 255, 192, 203)
+
+        Dim r7 As Integer = 20
+        Dim p7 As New GraphicsPath()
+        p7.StartFigure()
+        p7.AddArc(0, 0, r7, r7, 180, 90)
+        p7.AddArc(btnChitietmuon.Width - r7, 0, r7, r7, 270, 90)
+        p7.AddArc(btnChitietmuon.Width - r7, btnChitietmuon.Height - r7, r7, r7, 0, 90)
+        p7.AddArc(0, btnChitietmuon.Height - r7, r7, r7, 90, 90)
+        p7.CloseFigure()
+        btnChitietmuon.Region = New Region(p7)
+        btnChitietmuon.BackColor = Color.FromArgb(200, 255, 192, 203)
     End Sub
 End Class
